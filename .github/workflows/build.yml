@@ -1,4 +1,4 @@
-name: Build APK
+name: insurace cheat
 on: [push, workflow_dispatch]
 jobs:
   apk:
@@ -7,10 +7,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Arrange project layout
         run: |
+          S=.github/workflows
           mkdir -p app/src/main/java/com/example/phantomstyle
-          mv *.java app/src/main/java/com/example/phantomstyle/
-          mv AndroidManifest.xml app/src/main/
-          mv app_build.gradle app/build.gradle
+          mv $S/*.java app/src/main/java/com/example/phantomstyle/
+          mv $S/AndroidManifest.xml app/src/main/
+          mv $S/app_build.gradle app/build.gradle
+          mv $S/build.gradle $S/settings.gradle $S/gradle.properties .
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
